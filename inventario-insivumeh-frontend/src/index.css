@@ -1,0 +1,524 @@
+/* src/index.css - DISEÑO FINAL (Franja de Bandera Ancho Completo) */
+
+/* --- VARIABLES GLOBALES --- */
+:root {
+    --primary-color: #0b2e4f;    /* Azul Oscuro INSIVUMEH */
+    --secondary-color: #007bff;  /* Azul Brillante */
+    --accent-color: #ffcc00;     /* Amarillo Acento */
+    --bg-app: #F4F7FE;           /* Fondo gris-azulado moderno */
+    --surface: #ffffff;          /* Blanco puro */
+    --text-dark: #2B3674;        /* Texto principal */
+    --text-grey: #A3AED0;        /* Texto secundario */
+    --danger: #dc3545;
+    --success: #28a745;
+    --radius: 15px;              
+    
+    /* Colores Bandera Guatemala */
+    --guate-blue: #4997D0;
+    --guate-white: #FFFFFF;
+}
+
+/* Reset básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-app);
+    color: var(--text-dark);
+}
+
+.app-layout {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* =================================================================
+   1. SIDEBAR (LOGO LIMPIO Y GRANDE)
+   ================================================================= */
+.sidebar {
+    width: 130px;
+    
+    /* --- ¡AQUÍ ESTÁ LA MAGIA DE LA TEXTURA! --- */
+    background-color: #0b2e4f; /* Color base de seguridad */
+    background: 
+        /* Capa 1: Sombra suave en la parte inferior para profundidad */
+        linear-gradient(to bottom, rgba(11, 46, 79, 0) 0%, rgba(5, 26, 46, 0.8) 100%),
+        
+        /* Capa 2: Textura de líneas diagonales sutiles (Efecto Tech) */
+        repeating-linear-gradient(
+            45deg,
+            rgba(255, 255, 255, 0.03) 0px,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px,
+            transparent 10px
+        ),
+        
+        /* Capa 3: El color azul sólido de fondo */
+        #0b2e4f;
+    /* ------------------------------------------ */
+
+    color: #f0f0f0;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.25); /* Sombra un poco más marcada */
+    z-index: 100;
+    flex-shrink: 0;
+    border-right: 1px solid rgba(255,255,255,0.05); /* Borde sutil a la derecha */
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    width: 100%;
+}
+
+/* Logo Sidebar */
+.sidebar-logo {
+    width: 250px; 
+    height: 90px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4)); 
+    background-color: transparent; 
+    border-radius: 0; 
+    padding: 0;
+    transition: transform 0.3s;
+}
+.sidebar-logo:hover { transform: scale(1.1); }
+
+.sidebar-nav {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    overflow-y: auto;
+    align-items: center;
+}
+
+/* Ítem de Menú */
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 80px;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    color: #a0aec0;
+    text-align: center;
+}
+
+.nav-item:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.nav-item.active {
+    background-color: var(--secondary-color);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+    font-weight: bold;
+}
+
+.nav-icon {
+    font-size: 40px;
+    margin-bottom: 8px;
+}
+
+.nav-text {
+    font-size: 11px;
+    line-height: 1.2;
+}
+
+.sidebar-footer {
+    padding-top: 15px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+
+/* =================================================================
+   2. CONTENIDO PRINCIPAL
+   ================================================================= */
+.content {
+    flex-grow: 1;
+    padding: 40px;
+    background-color: var(--bg-app);
+    /* --- ¡AQUÍ ESTÁ LA NUEVA TEXTURA (PUNTOS)! --- */
+    background-image: radial-gradient(
+        rgba(11, 46, 79, 0.08) 1.5px, /* Puntos azul oscuro muy transparentes */
+        transparent 1.5px
+    );
+    background-size: 25px 25px; /* Espacio entre puntos */
+    /* ------------------------------------------- */
+
+    overflow-y: auto;
+    position: relative;
+}
+
+/* Marca de Agua */
+.content::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50%; height: 50%;
+    background-image: url('/images/gobierno.png'); 
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: 0.10;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.dashboard-layout, .table-container, .form-container, .manager-container {
+    position: relative;
+    z-index: 1;
+    animation: fadeIn 0.5s ease-out;
+    width: 100%; 
+    max-width: 100%; 
+    box-sizing: border-box;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- ¡TÍTULOS CENTRADOS CON FRANJA FULL WIDTH! --- */
+h2 {
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    font-size: 28px; 
+    font-weight: 800;
+    padding-bottom: 15px;
+    position: relative;
+    
+    /* Centrado del texto */
+    text-align: center; 
+    width: 100%; /* Asegura que el h2 ocupe todo el ancho */
+}
+
+/* La línea decorativa (AHORA ES ANCHO COMPLETO) */
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0; /* Empieza desde la izquierda */
+    width: 100%; /* Ocupa el 100% del ancho del contenedor padre (h2) */
+    height: 1px;  
+    background: linear-gradient(90deg, 
+        var(--guate-blue) 0%, var(--guate-blue) 33%, 
+        var(--guate-white) 33%, var(--guate-white) 66%, 
+        var(--guate-blue) 66%, var(--guate-blue) 100%);
+    border-radius: 3px;
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.23); 
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+
+/* =================================================================
+   3. ESTILOS DE FORMULARIOS
+   ================================================================= */
+.form-container {
+    max-width: 600px; 
+    margin: 0 auto; 
+    padding: 30px; 
+    background: #fff; 
+    border-radius: var(--radius);
+    box-shadow: 1px 4px 15px rgba(11, 46, 79, 0.12); 
+    width: 100%; 
+    box-sizing: border-box;
+}
+
+.activo-form { display: flex; flex-direction: column; gap: 20px; }
+.form-group { display: flex; flex-direction: column; margin-bottom: 5px; }
+
+/* Grid flexible para formularios anchos */
+.form-group-row { 
+    display: flex; 
+    flex-direction: row; 
+    gap: 25px; 
+    flex-wrap: wrap; 
+}
+.form-group-row > .form-group { 
+    flex: 1; 
+    min-width: 200px; 
+}
+
+.form-group label {
+    font-weight: 600; margin-bottom: 8px; color: var(--text-dark); font-size: 14px;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    padding: 12px 15px;
+    border: 1px solid #d0d0d0;
+    border-radius: 10px;
+    font-size: 15px;
+    width: 100%;
+    background-color: #fcfcfc; 
+    transition: all 0.2s ease-in-out;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--secondary-color);
+    background-color: white;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.15);
+}
+
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+.form-actions { margin-top: 40px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;}
+
+
+/* =================================================================
+   4. TABLAS Y FILTROS
+   ================================================================= */
+.table-container {
+    background: white; padding: 30px; border-radius: var(--radius);
+    box-shadow: 0 12px 30px rgba(11, 46, 79, 0.08); 
+    margin-top: 20px;
+    width: 100%;
+    overflow-x: auto; 
+}
+
+.table-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: flex-start; /* Alineación superior para que la línea no choque */
+    margin-bottom: 30px; 
+    flex-wrap: wrap; 
+    gap: 20px;
+}
+
+/* --- ¡CORRECCIÓN AQUÍ! --- */
+/* Permitimos que el h2 dentro del header tenga su estilo completo */
+.table-header h2 { 
+    margin-bottom: 0; 
+    /* Aseguramos que tenga padding abajo para la línea */
+    padding-bottom: 12px; 
+    border-bottom: none; 
+    /* Quitamos el ancho 100% para que no empuje los botones, 
+       pero mantenemos la línea relativa a su propio ancho */
+    width: auto; 
+    align-items: flex-start; /* Alineación a la izquierda */
+}
+
+/* Restauramos la línea de la bandera, pero ajustada al texto */
+.table-header h2::after { 
+    content: ''; /* Restauramos el contenido */
+    left: 0; 
+    transform: none; /* Quitamos el centrado absoluto */
+    width: 100%; /* Ocupa el ancho del texto del título */
+}
+
+.inventory-table { width: 100%; border-collapse: collapse; margin-top: 10px; min-width: 800px; }
+
+.inventory-table th {
+    background-color: #f0f4f8;
+    color: var(--primary-color);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 13px;
+    padding: 18px 20px;
+    text-align: left;
+    border-bottom: 3px solid #dbe2e8; 
+}
+
+.inventory-table td {
+    padding: 18px 20px; 
+    border-bottom: 1px solid #e1e4e8; 
+    color: #333;
+    vertical-align: middle;
+    font-size: 15px;
+}
+
+.inventory-table tr:hover { background-color: #f8faff; }
+
+/* Filtros */
+.filter-bar {
+    display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 25px; padding: 0;
+    background-color: transparent; border: none; box-shadow: none; justify-content: center;
+}
+.filter-bar h3, .filter-bar h4 { display: none; }
+
+.filter-btn {
+    padding: 10px 24px; 
+    border: 1px solid #dce0e5;
+    background-color: white;
+    color: var(--text-grey);
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    transition: all 0.2s;
+}
+.filter-btn:hover {
+    background-color: #e2e6ea; color: var(--primary-color); transform: translateY(-2px);
+}
+.filter-btn.active {
+    background-color: var(--primary-color); color: white; border-color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(11, 46, 79, 0.25);
+}
+
+
+/* =================================================================
+   5. MODALES Y OTROS
+   ================================================================= */
+.modal-backdrop { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(11, 46, 79, 0.6); display: flex; justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(4px); }
+.modal-content {
+    background-color: white; padding: 40px; border-radius: 20px; width: 90%; max-width: 800px; 
+    max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    animation: slideIn 0.3s ease-out;
+}
+@keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.history-info-box { background-color: #f4f7fe; border-left: 5px solid #ccc; padding: 20px; margin-bottom: 20px; border-radius: 10px; }
+
+/* =================================================================
+   6. BOTONES E ICONOS (ESTILO FUNCIONAL)
+   ================================================================= */
+button { cursor: pointer; border: none; border-radius: 10px; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; }
+button { 
+    cursor: pointer; 
+    border: none; 
+    border-radius: 10px; 
+    font-weight: 600; 
+    font-size: 15px; 
+    
+    /* CAMBIO CLAVE: Aseguramos espacio y alineación para iconos y texto */
+    display: inline-flex; 
+    align-items: center; 
+    gap: 8px; /* Espacio entre el icono y el texto */
+    justify-content: center; /* Centrar contenido si el botón es más ancho */
+    padding: 12px 24px; /* Un padding generoso para botones con texto */
+
+    transition: all 0.2s; 
+}
+button:active { transform: scale(0.98); }
+
+/* Estilo para los botones principales (Guardar) */
+.btn-save {
+    background-color: var(--primary-color); 
+    color: white; 
+    box-shadow: 0 4px 10px rgba(11, 46, 79, 0.2);
+}
+.btn-save:hover { background-color: #08243f; transform: translateY(-2px); }
+
+/* Estilo para el botón Cancelar/Cerrar (transparente) */
+.btn-cancel {
+    background-color: transparent; 
+    color: #666; 
+    border: 1px solid #ced4da; 
+}
+.btn-cancel:hover { background-color: #e9ecef; color: #333; }
+
+/* Estilo específico para el botón "Habilitar Edición de Puesto" */
+.btn-edit { 
+    background-color: var(--accent-color); /* Usamos el amarillo de acento */
+    color: var(--primary-color) !important; /* Texto oscuro para contraste */
+    box-shadow: 0 4px 10px rgba(255, 204, 0, 0.3); /* Sombra amarilla */
+}
+.btn-edit:hover { 
+    background-color: #e0a800; /* Amarillo más oscuro al hover */
+    transform: translateY(-2px); 
+}
+
+/* --- ESTILO RECUPERADO PARA BOTÓN DE BAJA (ROJO ANCHO) --- */
+.btn-danger-wide {
+    background-color: var(--danger); 
+    color: white; 
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.2);
+    /* Ya tiene el padding y el display: inline-flex del "button" base */
+}
+.btn-danger-wide:hover { 
+    background-color: #bb2d3b; 
+    transform: translateY(-2px); 
+}
+
+
+/* --- BOTONES SOLO CON ÍCONO (TABLAS) --- */
+.btn-icon {
+    width: 40px; height: 40px; 
+    padding: 0; /* No padding si solo hay icono */
+    border-radius: 10px; 
+    
+    /* Aseguramos que el ícono esté centrado */
+    display: flex; /* Forzamos flex para centrar */
+    justify-content: center; 
+    align-items: center; 
+    
+    margin-right: 5px;
+    color: white !important; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+    font-size: 16px; /* Tamaño del icono */
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.action-buttons { display: flex; gap: 8px; } /* Contenedor de botones de icono */
+
+.btn-icon:hover { transform: scale(1.1); }
+
+.btn-view { background-color: #17a2b8; } /* Azul turquesa para ver */
+.btn-view:hover { background-color: #138496; }
+
+/* El btn-edit "icon-only" (el de la tabla) */
+.btn-edit.icon-only { 
+    background-color: #ffc107; 
+    color: #333 !important; /* Color para el icono */
+}
+.btn-edit.icon-only:hover { background-color: #e0a800; }
+
+.btn-delete { background-color: var(--danger); }
+.btn-delete:hover { background-color: #c82333; }
+
+.btn-assign { background-color: var(--success); }
+.btn-assign:hover { background-color: #218838; }
+
+/* Badges */
+.status-badge { padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; display: inline-block; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.status-OPERATIVO, .status-Disponible { background-color: #e6fcf5; color: #0ca678; }
+.status-REPARACION { background-color: #fff3cd; color: #856404; }
+.status-BAJA, .status-ELIMINADO { background-color: #ffe3e3; color: #e03131; }
+.status-ASIGNACIÓN, .status-Asignado { background-color: #f3f0ff; color: #6741d9; }
+.status-LIBERADO { background-color: #dbeafe; color: #1e40af; }
+.status-CREACIÓN, .status-CREADO { background-color: #e7f5ff; color: #1971c2; }
+.status-EDICIÓN, .status-EDITADO { background-color: #fff4e6; color: #fd7e14; }
+.status-REINGRESO { background-color: #20c997; color: white; } 
+.status-N\/A { background-color: #f8f9fa; color: #adb5bd; }
+
+/* Tarjetas Dashboard */
+.stat-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+    gap: 30px; 
+}
+.stat-card {
+    background: white; padding: 15px; border-radius: var(--radius); box-shadow: 1px 4px 15px rgba(1,1,1,0.06);
+    display: flex; justify-content: space-between; align-items: center;
+    border-left: 8px solid var(--primary-color); cursor: default; transition: transform 0.2s;
+    height: 100%; 
+}
+.stat-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.12); }
+.category-card { cursor: pointer; border-left-color: var(--secondary-color); }
+.stat-info { display: flex; flex-direction: column; }
+.stat-title { font-size: 15px; color: #666; margin-bottom: 5px; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;}
+.stat-value { font-size: 25px; font-weight: 800; color: var(--text-dark); }
+.stat-icon { font-size: 48px; opacity: 0.4; color: var(--primary-color); }
